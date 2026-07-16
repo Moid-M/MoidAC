@@ -2,19 +2,18 @@ package io.moidac.listeners;
 
 import io.moidac.MoidACPlugin;
 import io.moidac.managers.ConfigManager;
+import io.moidac.utils.FoliaScheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
 import java.nio.charset.StandardCharsets;
-import java.util.Map;
 
 public class BrandListener implements PluginMessageListener {
 
     private final MoidACPlugin plugin;
 
     private static final String BRAND_CHANNEL = "minecraft:brand";
-    private static final String LEGACY_BRAND  = "MC|Brand";
 
     public BrandListener(MoidACPlugin plugin) {
         this.plugin = plugin;
@@ -22,12 +21,10 @@ public class BrandListener implements PluginMessageListener {
 
     public void register() {
         Bukkit.getMessenger().registerIncomingPluginChannel(plugin, BRAND_CHANNEL, this);
-        Bukkit.getMessenger().registerIncomingPluginChannel(plugin, LEGACY_BRAND, this);
     }
 
     public void unregister() {
         Bukkit.getMessenger().unregisterIncomingPluginChannel(plugin, BRAND_CHANNEL, this);
-        Bukkit.getMessenger().unregisterIncomingPluginChannel(plugin, LEGACY_BRAND, this);
     }
 
     @Override
@@ -43,7 +40,7 @@ public class BrandListener implements PluginMessageListener {
         plugin.getClientDataManager().setBrand(player.getUniqueId(), brand);
         plugin.getClientDataManager().setChannels(player.getUniqueId(), player.getListeningPluginChannels());
 
-        plugin.getLogger().info("[MoidAC] " + player.getName() + " brand: " + brand);
+        plugin.getLogger().info(player.getName() + " brand: " + brand);
 
         ConfigManager cfg = plugin.getConfigManager();
         if (cfg.isBrandCheckEnabled()) {
@@ -52,11 +49,11 @@ public class BrandListener implements PluginMessageListener {
                 plugin.getLogger().info("[MoidAC] §c" + player.getName()
                         + " detected using " + detected + " (brand)");
                 if (cfg.getBrandAction().equalsIgnoreCase("kick")) {
-                    Bukkit.getScheduler().runTask(plugin, () ->
+                    FoliaScheduler.runAtEntity(plugin, player, () ->
                             player.kickPlayer(cfg.getBrandKickMessage()
                                     .replace("%client%", detected)));
                 } else if (cfg.getBrandAction().equalsIgnoreCase("ban")) {
-                    Bukkit.getScheduler().runTask(plugin, () ->
+                    FoliaScheduler.runAtEntity(plugin, player, () ->
                             player.banPlayer(cfg.getBrandKickMessage()
                                     .replace("%client%", detected)));
                 }

@@ -23,10 +23,47 @@ public class WebhookUtil {
 
     public static void sendRaw(String webhookUrl, int color, String description) {
         if (!isValid(webhookUrl)) return;
+
+        String detected = "";
+        String resultsClean = "";
+        if (description.contains("**Results:**")) {
+            String[] parts = description.split("\\*\\*Results:\\*\\*");
+            if (parts.length > 1) {
+                resultsClean = parts[1].trim();
+            }
+            if (parts.length > 0) {
+                detected = parts[0].trim();
+            }
+        } else {
+            detected = description;
+        }
+
+        StringBuilder fields = new StringBuilder();
+        String[] lines = resultsClean.split("\\\\n");
+        for (String line : lines) {
+            String trimmed = line.trim();
+            if (trimmed.isEmpty()) continue;
+            String[] parts = trimmed.split(": ", 2);
+            String modName = parts.length > 0 ? parts[0] : "Unknown";
+            String modResult = parts.length > 1 ? parts[1] : "UNKNOWN";
+            String emoji = switch (modResult.toUpperCase()) {
+                case "DETECTED" -> "\u274C";
+                case "NOT_DETECTED" -> "\u2705";
+                case "PROTECTED" -> "\u26A0\uFE0F";
+                case "SKIPPED" -> "\u25AB\uFE0F";
+                default -> "\u2753";
+            };
+            fields.append("{\"name\":\"").append(escapeJson(modName))
+                    .append("\",\"value\":\"").append(emoji).append(" ").append(escapeJson(modResult))
+                    .append("\",\"inline\":true},");
+        }
+        if (fields.length() > 0) fields.setLength(fields.length() - 1);
+
         String json = "{\"embeds\":[{"
-                + "\"title\":\"MoidAC Report\","
-                + "\"description\":\"" + escapeJson(description) + "\","
+                + "\"title\":\"MoidAC Detection Report\","
+                + "\"description\":\"" + escapeJson(detected) + "\","
                 + "\"color\":" + color + ","
+                + "\"fields\":[" + fields + "],"
                 + "\"footer\":{\"text\":\"MoidAC - Client Detection Engine\"},"
                 + "\"timestamp\":\"" + Instant.now() + "\""
                 + "}]}";

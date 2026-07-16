@@ -1,0 +1,66 @@
+name: MoidAC
+version: 1.0.0
+main: io.moidac.MoidACPlugin
+api-version: '1.21'
+folia-supported: true
+description: Passive client-side mod/hack detection engine for Minecraft.
+authors: [MoidAC Team, branduzzo]
+
+softdepend:
+  - PlaceholderAPI
+  - GrimAC
+  - Vulcan
+  - Spartan
+
+commands:
+  checkhacks:
+    description: Check a player for installed hacks/mods.
+    usage: /checkhacks <player> [hack1,hack2,...]
+    permission: checkhacks.check
+    aliases: [moidac, moidaccheck]
+  chreload:
+    description: Reload MoidAC configuration.
+    usage: /chreload
+    permission: checkhacks.reload
+    aliases: [moidacreload]
+  chalerts:
+    description: Toggle hack detection alerts.
+    usage: /chalerts
+    permission: checkhacks.alerts
+    aliases: [checkalerts, alerts, moidalerts]
+  checklang:
+    description: Check the language of a player.
+    usage: /checklang <player> [lang1,lang2,...]
+    permission: checkhacks.checklang
+    aliases: [moidaclang]
+  cheditor:
+    description: Open the MoidAC web editor.
+    usage: /cheditor
+    permission: checkhacks.editor
+    aliases: [moidaceditor]
+
+permissions:
+  checkhacks.check:
+    description: Use /checkhacks.
+    default: op
+  checkhacks.reload:
+    description: Use /chreload.
+    default: op
+  checkhacks.alerts:
+    description: Receive alerts and use /chalerts.
+    default: op
+  checkhacks.checklang:
+    description: Use /checklang.
+    default: op
+  checkhacks.editor:
+    description: Use /cheditor.
+    default: op
+  checkhacks.*:
+    description: All MoidAC permissions.
+    default: false
+    children:
+      checkhacks.check: true
+      checkhacks.reload: true
+      checkhacks.alerts: true
+      checkhacks.checklang: true
+      checkhacks.editor: true

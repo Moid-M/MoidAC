@@ -40,7 +40,7 @@ public class JoinListener implements Listener {
             plugin.getClientDataManager().setChannels(uuid, channels);
             ClientType type = detectClientType(channels);
             plugin.getClientDataManager().setClientType(uuid, type);
-            plugin.getLogger().info("[MoidAC] " + player.getName() + " client type: " + type
+            plugin.getLogger().info(player.getName() + " client type: " + type
                     + " channels=" + channels);
         }, 5L);
     }

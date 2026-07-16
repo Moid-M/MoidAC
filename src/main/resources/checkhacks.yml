@@ -84,6 +84,66 @@ hacks:
     key: "key.auto-clicker_.toggle"
     mode: KEYBIND
 
+  baritone:
+    display-name: "Baritone"
+    key: "key.baritone.cancel"
+    mode: METEOR
+
+  impact:
+    display-name: "Impact"
+    key: "impact.module.killaura.name"
+    mode: TRANSLATE
+
+  inertia:
+    display-name: "Inertia"
+    key: "inertia.module.killaura.name"
+    mode: TRANSLATE
+
+  kami-blue:
+    display-name: "Kami Blue"
+    key: "kami.module.killaura.name"
+    mode: TRANSLATE
+
+  rusherhack:
+    display-name: "RusherHack"
+    key: "rusherhack.module.killaura.name"
+    mode: TRANSLATE
+
+  lambda:
+    display-name: "Lambda"
+    key: "lambda.module.killaura.name"
+    mode: TRANSLATE
+
+  opsec:
+    display-name: "OpSec"
+    key: "key.opsec.toggle"
+    mode: KEYBIND
+
+  nochatreports:
+    display-name: "NoChatReports"
+    key: "nochatreports.key.toggle"
+    mode: KEYBIND
+
+  xaeros-minimap:
+    display-name: "Xaero's Minimap"
+    key: "xaero.map.gui"
+    mode: TRANSLATE
+
+  xaeros-worldmap:
+    display-name: "Xaero's World Map"
+    key: "key.xaero.toggle_world_map"
+    mode: KEYBIND
+
+  journey-map:
+    display-name: "JourneyMap"
+    key: "journeymap.key.map"
+    mode: KEYBIND
+
+  tweakeroo:
+    display-name: "Tweakeroo"
+    key: "tweakeroo.feature_toggle.name.tweakfreecamera"
+    mode: KEYBIND
+
 default-check-hacks:
   - meteor-client
   - liquidbounce
@@ -104,8 +164,8 @@ default-check-hacks:
   - auto-clicker-mc
 
 auto-check-on-join:
-  enabled: false
-  only-first-join: false
+  enabled: true
+  only-first-join: true
   hacks:
     - meteor-client
     - liquidbounce
