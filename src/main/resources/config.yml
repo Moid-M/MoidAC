@@ -1,0 +1,36 @@
+#   __  __       _       _    ___
+#  |  \/  | ___ (_) ___ | |  / _ \
+#  | |\/| |/ _ \| |/ __| | | | | | |
+#  | |  | | (_) | | (__| |_| | |_| |
+#  |_|  |_|\___/|_|\___|_(_)\___(_)
+#
+# MoidAC - Passive client-side mod detection engine
+
+prefix: "<yellow>[MoidAC] <gray>"
+language: "en"
+
+web-editor:
+  enabled: true
+  port: 8080
+  host: "localhost"
+  token-expire-minutes: 10
+
+discord:
+  enabled: false
+  webhook-url: "https://discord.com/api/webhooks/CHANGE_ME"
+  embed-color: 16776960
+  message: "**Player:** &name&\n**Checked by:** &checker&\n**Reason:** &reason&\n**Hacks checked:** &hacks&\n**Results:**\n&results&"
+
+bedrock:
+  enabled: true
+  prefixes:
+    - "."
+    - "*"
+
+brand-check:
+  enabled: true
+  action: "notify"
+  kick-message: "Disallowed client detected: %client%"
+
+alerts:
+  default-enabled: true
