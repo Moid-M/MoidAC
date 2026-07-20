@@ -23,7 +23,7 @@ public class CheckLangCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!sender.hasPermission("checkhacks.checklang")) {
+        if (!sender.hasPermission("moidac.checklang")) {
             sender.sendMessage(MessageUtil.parse(plugin, "no-permission", Map.of()));
             return true;
         }
@@ -72,7 +72,7 @@ public class CheckLangCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (!sender.hasPermission("checkhacks.checklang")) return List.of();
+        if (!sender.hasPermission("moidac.checklang")) return List.of();
         if (args.length == 1)
             return Bukkit.getOnlinePlayers().stream()
                     .map(Player::getName)

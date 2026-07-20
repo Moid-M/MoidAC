@@ -17,7 +17,7 @@ public class CHReloadCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!sender.hasPermission("checkhacks.reload")) {
+        if (!sender.hasPermission("moidac.reload")) {
             sender.sendMessage(plugin.getMessageManager().get("no-permission"));
             return true;
         }

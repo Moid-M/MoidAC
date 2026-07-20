@@ -24,19 +24,19 @@ public class MessageManager {
 
     public void load() {
         String lang = plugin.getConfigManager().getLanguage();
-        ensureFile("messages/en.yml");
-        ensureFile("messages/it.yml");
-        ensureFile("messages/br.yml");
-        ensureFile("messages/de.yml");
-        ensureFile("messages/es.yml");
-        ensureFile("messages/fr.yml");
-        ensureFile("messages/lolcat.yml");
-        ensureFile("messages/ru.yml");
-        ensureFile("messages/uwu.yml");
-        File file = new File(plugin.getDataFolder(), "messages/" + lang + ".yml");
+        ensureFile("lang/en.yml");
+        ensureFile("lang/it.yml");
+        ensureFile("lang/br.yml");
+        ensureFile("lang/de.yml");
+        ensureFile("lang/es.yml");
+        ensureFile("lang/fr.yml");
+        ensureFile("lang/lolcat.yml");
+        ensureFile("lang/ru.yml");
+        ensureFile("lang/uwu.yml");
+        File file = new File(plugin.getDataFolder(), "lang/" + lang + ".yml");
         if (!file.exists()) {
-            plugin.getLogger().warning("messages/" + lang + ".yml not found, falling back to en.yml");
-            file = new File(plugin.getDataFolder(), "messages/en.yml");
+            plugin.getLogger().warning("lang/" + lang + ".yml not found, falling back to en.yml");
+            file = new File(plugin.getDataFolder(), "lang/en.yml");
         }
         messages = YamlConfiguration.loadConfiguration(file);
     }
@@ -68,7 +68,7 @@ public class MessageManager {
 
     public void broadcastAlerts(Component msg) {
         for (Player p : Bukkit.getOnlinePlayers())
-            if (p.hasPermission("checkhacks.alerts") && plugin.hasAlertsEnabled(p.getUniqueId()))
+            if (p.hasPermission("moidac.alerts") && plugin.hasAlertsEnabled(p.getUniqueId()))
                 p.sendMessage(msg);
         Bukkit.getConsoleSender().sendMessage(msg);
     }

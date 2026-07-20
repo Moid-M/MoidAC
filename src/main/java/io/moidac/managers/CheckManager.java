@@ -316,7 +316,7 @@ public class CheckManager {
         if (data.getInitiatorUUID() == null) return;
         Player ini = Bukkit.getPlayer(data.getInitiatorUUID());
         if (ini == null || !ini.isOnline()) return;
-        boolean gets = ini.hasPermission("checkhacks.alerts") && plugin.hasAlertsEnabled(ini.getUniqueId());
+        boolean gets = ini.hasPermission("moidac.alerts") && plugin.hasAlertsEnabled(ini.getUniqueId());
         if (!gets) ini.sendMessage(msg);
     }
 

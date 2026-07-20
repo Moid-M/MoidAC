@@ -24,7 +24,7 @@ public class AlertsCommand implements CommandExecutor {
                     plugin.getConfigManager().getPrefix() + "<red>Only players can use this command.", Map.of()));
             return true;
         }
-        if (!player.hasPermission("checkhacks.alerts")) {
+        if (!player.hasPermission("moidac.alerts")) {
             player.sendMessage(MessageUtil.parse(plugin, "no-permission", Map.of()));
             return true;
         }

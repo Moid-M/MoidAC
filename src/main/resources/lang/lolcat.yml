@@ -17,5 +17,3 @@ lang-check-unknown: "{prefix}<white>Language of <yellow>{player}<white>: <red>Un
 lang-check-protected: "{prefix}<white>Language of <yellow>{player}<white>: <yellow>PROTEKTED"
 lang-check-timeout: "{prefix}<yellow>{player} <white>did not reply - language check faileded."
 lang-join-check: "{prefix}<gray>Auto language checkin for <yellow>{player}<gray>..."
-editor-url: "{prefix}<white>Editur: <aqua><click:open_url:'{url}'>{url}</click>"
-editor-disabled: "{prefix}<red>Web editur iz disabled in config.yml."

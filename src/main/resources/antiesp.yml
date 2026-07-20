@@ -1,0 +1,138 @@
+# /=====================================================\
+# |  ___        _   _____ _____ ____  ____    ___       |
+# | / _ \      / \ |_   _| ____|  _ \/ ___|  / _ \      |
+# || | | |_   / _ \  | | |  _| | |_) \___ \ | | | |     |
+# || |_| | |_/ ___ \ | | | |___|  __/ ___) || |_| |     |
+# | \___/ \_/_/   \_\|_| |_____|_|   |____/  \___/      |
+# |                                                       |
+# |  Anti-ESP Configuration                               |
+# \=====================================================/
+#
+# Anti-ESP prevents players from seeing underground blocks,
+# entities, and tile entities through walls/ESP hacks.
+#
+# Requires: PacketEvents jar in plugins/ folder
+
+
+# ── Master Toggle ──────────────────────────────────────────────────
+# Master toggle for the entire anti-ESP system.
+# Set to true to enable, false to disable completely.
+enabled: false
+
+
+# ── Mask Thresholds ────────────────────────────────────────────────
+# HOW IT WORKS:
+#   Chunks are divided into 16-block-tall sections (e.g., y=-64 to -49,
+#   y=-48 to -33, etc.). When masking is active for a player, any
+#   ENTIRE chunk section whose top is AT OR BELOW 'hide-below-y' gets
+#   replaced with the mask block. This means:
+#
+#     Example: hide-below-y: 32
+#       Section  y=32 to 47 → TOP IS y=47+? Wait no, 32+16=48, 48 > 32 → NOT masked
+#       Section  y=16 to 31 → TOP IS 32, 32 <= 32 → MASKED
+#       Section  y= 0 to 15 → TOP IS 16, 16 <= 32 → MASKED
+#       Section  y=-16 to -1 → TOP IS 0,   0 <= 32 → MASKED
+#       ...etc
+#
+#   So sections starting at y=16 and below get masked. The section
+#   STARTING at y=32 (spanning y=32 to y=47) does NOT get masked.
+#
+#   In short: hide-below-y masks everything STRICTLY below that y
+#   level. For 1.21 overworld (y=-64 to y=320), set this to ~48-64
+#   to hide most underground caves and ores from surface players.
+
+# Blocks BELOW this Y level are hidden (replaced with mask block)
+# when the player is above 'reveal-at-y'.
+# Higher values = more hidden content.
+# Default: 64 (hides most underground caves and ores)
+hide-below-y: 64
+
+# When a player's Y drops BELOW this value, anti-ESP stops and they
+# see real chunks/entities/particles. Chunks are instantly restored
+# (no progressive reveal).
+#
+# This should generally be lower than hide-below-y so that players
+# who dig underground see real blocks when they're deep enough.
+# Default: 20 (miners below y=20 see real chunks)
+reveal-at-y: 20
+
+# PRACTICAL EXAMPLE:
+#   hide-below-y: 48, reveal-at-y: 16
+#     → Surface player at y=64 sees deepslate/stone below y=48
+#     → Miner who descends below y=16 sees everything real
+#     → The band between y=16 and y=48 is the "reveal zone"
+#
+# WARNING: If hide-below-y is LESS than reveal-at-y, the overlap
+# means players below reveal-at-y will still have some sections
+# masked. Keep hide-below-y > reveal-at-y for clean behavior.
+
+
+# ── Mask Modes ─────────────────────────────────────────────────────
+# Two mutually exclusive masking modes. Enable ONLY ONE.
+# ⚠ DO NOT enable both at the same time — both will be disabled
+#   and a warning will be logged.
+
+# UNIFORM MODE (recommended)
+# Replaces ALL blocks below hide-below-y with a single block.
+# Very performant — uses a singleton palette (no per-block work).
+# Best for most servers wanting simple, effective anti-ESP.
+uniform-mask: true
+
+# SELECTIVE MODE
+# Replaces SPECIFIC blocks only at the bottommost chunk section
+# (the very last rendered layer, typically y=-64 to -49).
+# Configure what gets replaced in 'selective-replacements' below.
+# More flexible, slightly more CPU per chunk, but only affects
+# the bottom layer — NOT a replacement for uniform mode.
+selective-mask: false
+
+
+# ── Uniform Mode Settings ──────────────────────────────────────────
+# (Only applies when uniform-mask: true)
+
+# The fake block shown where underground content was.
+# Use any valid Minecraft block ID (e.g., "minecraft:deepslate",
+# "minecraft:stone", "minecraft:air").
+#
+# "minecraft:deepslate" — looks natural, players can't tell it's fake
+# "minecraft:air"       — invisible, but leaves void-like gaps
+uniform-block: "minecraft:deepslate"
+
+
+# ── Selective Mode Settings ────────────────────────────────────────
+# (Only applies when selective-mask: true)
+
+# Block replacements — format: source-block: target-block
+# Only scans the very bottom chunk section for performance.
+selective-replacements:
+  minecraft:water: "minecraft:stone"
+  minecraft:lava: "minecraft:cobblestone"
+  minecraft:diamond_ore: "minecraft:deepslate"
+  minecraft:iron_ore: "minecraft:deepslate"
+  minecraft:gold_ore: "minecraft:deepslate"
+  minecraft:copper_ore: "minecraft:deepslate"
+  minecraft:coal_ore: "minecraft:deepslate"
+  minecraft:redstone_ore: "minecraft:deepslate"
+  minecraft:emerald_ore: "minecraft:deepslate"
+  minecraft:lapis_ore: "minecraft:deepslate"
+  minecraft:ancient_debris: "minecraft:netherrack"
+
+
+# ── Entity/Player Filtering ────────────────────────────────────────
+# These apply regardless of which mask mode is selected.
+
+# Hide living entities (mobs, animals) below the threshold
+hide-entities: true
+
+# Hide other players below the threshold
+hide-players: true
+
+# Mask light data to prevent ESP from inferring cave
+# locations from light patterns
+mask-light-data: true
+
+
+# ── World Whitelist ────────────────────────────────────────────────
+# Only listed worlds are affected — all others pass through.
+worlds:
+  - world

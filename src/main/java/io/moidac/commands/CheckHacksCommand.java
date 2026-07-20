@@ -27,14 +27,14 @@ public class CheckHacksCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!sender.hasPermission("checkhacks.check")) {
+        if (!sender.hasPermission("moidac.check")) {
             sender.sendMessage(MessageUtil.parse(plugin, "no-permission", Map.of()));
             return true;
         }
         if (args.length < 1) {
             sender.sendMessage(MiniMessage.miniMessage().deserialize(
                     plugin.getConfigManager().getPrefix()
-                            + "<red>Usage: /checkhacks <player> [hack1,hack2,...]"));
+                            + "<red>Usage: /moidac moddetect <player> [hack1,hack2,...]"));
             return true;
         }
 
@@ -82,12 +82,13 @@ public class CheckHacksCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (!sender.hasPermission("checkhacks.check")) return List.of();
-        if (args.length == 1)
+        if (!sender.hasPermission("moidac.check")) return List.of();
+        if (args.length == 1) {
             return Bukkit.getOnlinePlayers().stream()
                     .map(Player::getName)
                     .filter(n -> n.toLowerCase().startsWith(args[0].toLowerCase()))
                     .collect(Collectors.toList());
+        }
         if (args.length == 2) {
             String typed = args[1];
             String prefix  = typed.contains(",") ? typed.substring(0, typed.lastIndexOf(',') + 1) : "";

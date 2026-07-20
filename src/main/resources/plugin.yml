@@ -1,7 +1,7 @@
 name: MoidAC
-version: 1.0.0
+version: 1.0.1
 main: io.moidac.MoidACPlugin
-api-version: '1.21'
+api-version: '26.1.2'
 folia-supported: true
 description: Passive client-side mod/hack detection engine for Minecraft.
 authors: [MoidAC Team, branduzzo]
@@ -11,56 +11,51 @@ softdepend:
   - GrimAC
   - Vulcan
   - Spartan
+  - packetevents
 
 commands:
-  checkhacks:
-    description: Check a player for installed hacks/mods.
-    usage: /checkhacks <player> [hack1,hack2,...]
-    permission: checkhacks.check
-    aliases: [moidac, moidaccheck]
-  chreload:
-    description: Reload MoidAC configuration.
-    usage: /chreload
-    permission: checkhacks.reload
-    aliases: [moidacreload]
-  chalerts:
-    description: Toggle hack detection alerts.
-    usage: /chalerts
-    permission: checkhacks.alerts
-    aliases: [checkalerts, alerts, moidalerts]
-  checklang:
-    description: Check the language of a player.
-    usage: /checklang <player> [lang1,lang2,...]
-    permission: checkhacks.checklang
-    aliases: [moidaclang]
-  cheditor:
-    description: Open the MoidAC web editor.
-    usage: /cheditor
-    permission: checkhacks.editor
-    aliases: [moidaceditor]
+  moidac:
+    description: MoidAC management commands.
+    usage: /moidac <moddetect|antiesp|checklang|alerts|reload> [args...]
+    permission: moidac.use
+    aliases: [checkhacks, moidaccheck, chreload, moidacreload, chalerts, checkalerts, alerts, moidalerts, checklang, moidaclang]
 
 permissions:
-  checkhacks.check:
-    description: Use /checkhacks.
+  moidac.use:
+    description: Use /moidac commands.
     default: op
-  checkhacks.reload:
-    description: Use /chreload.
+  moidac.check:
+    description: Check a player for installed hacks/mods.
     default: op
-  checkhacks.alerts:
+  moidac.reload:
+    description: Reload MoidAC configuration.
+    default: op
+  moidac.alerts:
     description: Receive alerts and use /chalerts.
     default: op
-  checkhacks.checklang:
-    description: Use /checklang.
+  moidac.checklang:
+    description: Check the language of a player.
     default: op
-  checkhacks.editor:
-    description: Use /cheditor.
+  moidac.antiesp.bypass:
+    description: Bypass anti-ESP effects.
     default: op
-  checkhacks.*:
+  moidac.antiesp.reload:
+    description: Reload anti-ESP configuration.
+    default: op
+  moidac.antiesp.*:
+    description: All anti-ESP permissions.
+    default: false
+    children:
+      moidac.antiesp.bypass: true
+      moidac.antiesp.reload: true
+  moidac.*:
     description: All MoidAC permissions.
     default: false
     children:
-      checkhacks.check: true
-      checkhacks.reload: true
-      checkhacks.alerts: true
-      checkhacks.checklang: true
-      checkhacks.editor: true
+      moidac.use: true
+      moidac.check: true
+      moidac.reload: true
+      moidac.alerts: true
+      moidac.checklang: true
+      moidac.antiesp.bypass: true
+      moidac.antiesp.reload: true

@@ -17,5 +17,3 @@ lang-check-unknown: "{prefix}<white>Sprache von <yellow>{player}<white>: <red>Un
 lang-check-protected: "{prefix}<white>Sprache von <yellow>{player}<white>: <yellow>GESCHÜTZT"
 lang-check-timeout: "{prefix}<yellow>{player} <white>hat nicht geantwortet - Sprachprüfung fehlgeschlagen."
 lang-join-check: "{prefix}<gray>Automatische Sprachprüfung von <yellow>{player}<gray>..."
-editor-url: "{prefix}<white>Editor: <aqua><click:open_url:'{url}'>{url}</click>"
-editor-disabled: "{prefix}<red>Der Web-Editor ist in der config.yml deaktiviert."

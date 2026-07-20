@@ -1,5 +1,6 @@
 package io.moidac;
 
+import io.moidac.antiesp.AntiESPManager;
 import io.moidac.commands.*;
 import io.moidac.listeners.*;
 import io.moidac.managers.*;
@@ -15,11 +16,11 @@ public class MoidACPlugin extends JavaPlugin {
     private ConfigManager     configManager;
     private MessageManager    messageManager;
     private DatabaseManager   databaseManager;
-    private WebServerManager  webServerManager;
     private CheckManager      checkManager;
     private LangCheckManager  langCheckManager;
     private ClientDataManager clientDataManager;
     private BrandListener     brandListener;
+    private AntiESPManager    antiESPManager;
     private final Set<UUID>   alertsDisabled = new HashSet<>();
 
     @Override
@@ -34,19 +35,12 @@ public class MoidACPlugin extends JavaPlugin {
         checkManager      = new CheckManager(this);
         langCheckManager  = new LangCheckManager(this);
 
-        if (configManager.isWebEditorEnabled()) {
-            webServerManager = new WebServerManager(this);
-        }
+        antiESPManager = new AntiESPManager(this);
+        antiESPManager.load();
 
-        CheckHacksCommand checkCmd = new CheckHacksCommand(this);
-        getCommand("checkhacks").setExecutor(checkCmd);
-        getCommand("checkhacks").setTabCompleter(checkCmd);
-        getCommand("chreload").setExecutor(new CHReloadCommand(this));
-        getCommand("chalerts").setExecutor(new AlertsCommand(this));
-        CheckLangCommand langCmd = new CheckLangCommand(this);
-        getCommand("checklang").setExecutor(langCmd);
-        getCommand("checklang").setTabCompleter(langCmd);
-        getCommand("cheditor").setExecutor(new EditorCommand(this));
+        MoidacCommand moidacCmd = new MoidacCommand(this);
+        getCommand("moidac").setExecutor(moidacCmd);
+        getCommand("moidac").setTabCompleter(moidacCmd);
 
         getServer().getPluginManager().registerEvents(new SignListener(this), this);
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
@@ -62,9 +56,9 @@ public class MoidACPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (antiESPManager  != null) antiESPManager.disable();
         if (checkManager     != null) checkManager.cleanup();
         if (langCheckManager != null) langCheckManager.cleanup();
-        if (webServerManager != null) webServerManager.stop();
         if (brandListener   != null) brandListener.unregister();
         if (databaseManager != null) databaseManager.close();
         getLogger().info("MoidAC disabled.");
@@ -77,6 +71,7 @@ public class MoidACPlugin extends JavaPlugin {
     public CheckManager      getCheckManager()      { return checkManager; }
     public LangCheckManager  getLangCheckManager()  { return langCheckManager; }
     public ClientDataManager getClientDataManager() { return clientDataManager; }
+    public AntiESPManager    getAntiESPManager()    { return antiESPManager; }
 
     public boolean hasAlertsEnabled(UUID uuid) {
         boolean def = getConfig().getBoolean("alerts.default-enabled", true);

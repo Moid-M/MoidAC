@@ -86,11 +86,6 @@ public class ConfigManager {
     public boolean isBedrockEnabled()        { return masterConfig.getBoolean("bedrock.enabled", true); }
     public List<String> getBedrockPrefixes() { return masterConfig.getStringList("bedrock.prefixes"); }
 
-    public boolean isWebEditorEnabled() { return masterConfig.getBoolean("web-editor.enabled", true); }
-    public int     getWebPort()         { return masterConfig.getInt("web-editor.port", 8080); }
-    public String  getWebHost()         { return masterConfig.getString("web-editor.host", "localhost"); }
-    public int     getTokenExpireMinutes() { return masterConfig.getInt("web-editor.token-expire-minutes", 10); }
-
     public boolean isCommandIfPositiveEnabled() { return hacksConfig.getBoolean("command-if-positive.enabled", false); }
     public String  getPositiveCommand()         { return hacksConfig.getString("command-if-positive.command", ""); }
 

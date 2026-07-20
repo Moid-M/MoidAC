@@ -17,5 +17,3 @@ lang-check-unknown: "{prefix}<white>Язык игрока <yellow>{player}<white
 lang-check-protected: "{prefix}<white>Язык игрока <yellow>{player}<white>: <yellow>ЗАЩИЩЕН"
 lang-check-timeout: "{prefix}<yellow>{player} <white>не ответил — проверка языка не удалась."
 lang-join-check: "{prefix}<gray>Автоматическая проверка языка игрока <yellow>{player}<gray>..."
-editor-url: "{prefix}<white>Редактор: <aqua><click:open_url:'{url}'>{url}</click>"
-editor-disabled: "{prefix}<red>Веб-редактор отключён в config.yml."

@@ -17,5 +17,3 @@ lang-check-unknown: "{prefix}<white>Wanguage of <yellow>{player}<white>: <red>Un
 lang-check-protected: "{prefix}<white>Wanguage of <yellow>{player}<white>: <yellow>PWOTECTED"
 lang-check-timeout: "{prefix}<yellow>{player} <white>didn't wespond - wanguage checky faiwed, sob sob."
 lang-join-check: "{prefix}<gray>Automatic wanguage checky fow <yellow>{player}<gray>..."
-editor-url: "{prefix}<white>Editow: <aqua><click:open_url:'{url}'>{url}</click>"
-editor-disabled: "{prefix}<red>Da web editow is disabled in config.yml, sowwy."

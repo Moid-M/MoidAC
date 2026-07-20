@@ -17,5 +17,3 @@ lang-check-unknown: "{prefix}<white>Langue de <yellow>{player}<white> : <red>Inc
 lang-check-protected: "{prefix}<white>Langue de <yellow>{player}<white> : <yellow>PROTÉGÉ"
 lang-check-timeout: "{prefix}<yellow>{player} <white>n'a pas répondu - échec de la vérification de la langue."
 lang-join-check: "{prefix}<gray>Vérification automatique de la langue de <yellow>{player}<gray>..."
-editor-url: "{prefix}<white>Éditeur : <aqua><click:open_url:'{url}'>{url}</click>"
-editor-disabled: "{prefix}<red>L'éditeur web est désactivé dans le config.yml."
