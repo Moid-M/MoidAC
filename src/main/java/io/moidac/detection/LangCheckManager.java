@@ -1,7 +1,7 @@
-package io.moidac.managers;
+package io.moidac.detection;
 
 import io.moidac.MoidACPlugin;
-import io.moidac.LangCheckData;
+import io.moidac.managers.ConfigManager;
 import io.moidac.utils.FoliaScheduler;
 import io.moidac.utils.SignUtil;
 import io.moidac.utils.WebhookUtil;

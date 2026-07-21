@@ -1,8 +1,8 @@
 package io.moidac.listeners;
 
 import io.moidac.MoidACPlugin;
-import io.moidac.ClientType;
-import io.moidac.HackDefinition;
+import io.moidac.detection.ClientType;
+import io.moidac.detection.HackDefinition;
 import io.moidac.utils.FoliaScheduler;
 import io.moidac.utils.MessageUtil;
 import org.bukkit.Bukkit;

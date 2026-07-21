@@ -32,7 +32,7 @@ public class MessageManager {
         ensureFile("lang/fr.yml");
         ensureFile("lang/lolcat.yml");
         ensureFile("lang/ru.yml");
-        ensureFile("lang/uwu.yml");
+
         File file = new File(plugin.getDataFolder(), "lang/" + lang + ".yml");
         if (!file.exists()) {
             plugin.getLogger().warning("lang/" + lang + ".yml not found, falling back to en.yml");

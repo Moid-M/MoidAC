@@ -1,8 +1,8 @@
 package io.moidac.managers;
 
 import io.moidac.MoidACPlugin;
-import io.moidac.DetectionMode;
-import io.moidac.HackDefinition;
+import io.moidac.detection.DetectionMode;
+import io.moidac.detection.HackDefinition;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;

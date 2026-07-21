@@ -23,6 +23,7 @@ public class CHReloadCommand implements CommandExecutor {
         }
         plugin.getConfigManager().reload();
         plugin.getMessageManager().load();
+        plugin.getAntiESPManager().reload();
         sender.sendMessage(plugin.getMessageManager().get("reload-done"));
         return true;
     }

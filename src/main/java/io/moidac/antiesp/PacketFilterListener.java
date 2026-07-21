@@ -8,19 +8,22 @@ import com.github.retrooper.packetevents.wrapper.play.server.*;
 import org.bukkit.entity.Player;
 
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PacketFilterListener extends PacketListenerAbstract {
 
     private final AntiESPConfig config;
-    private final Set<Integer> hiddenEntities = new HashSet<>();
+    private final Map<UUID, Set<Integer>> hiddenEntities = new ConcurrentHashMap<>();
 
     public PacketFilterListener(AntiESPConfig config) {
         this.config = config;
     }
 
-    public void trackHiddenEntity(int entityId) {
-        hiddenEntities.add(entityId);
+    private Set<Integer> hidden(Player player) {
+        return hiddenEntities.computeIfAbsent(player.getUniqueId(), k -> new HashSet<>());
     }
 
     @Override
@@ -34,19 +37,16 @@ public class PacketFilterListener extends PacketListenerAbstract {
 
         switch (event.getPacketType().getName()) {
             case "PARTICLE" -> filterParticle(event);
-            // NAMED_SOUND_EFFECT intentionally skipped – sounds are fair game for vanilla base hunters
-            // ENTITY_SOUND_EFFECT intentionally skipped
             case "BLOCK_CHANGE" -> filterBlockChange(event);
             case "MULTI_BLOCK_CHANGE" -> filterMultiBlockChange(event);
             case "BLOCK_ENTITY_DATA" -> filterBlockEntityData(event);
             case "BLOCK_ACTION" -> filterBlockAction(event);
             case "BLOCK_BREAK_ANIMATION" -> filterBlockBreak(event);
-            case "ENTITY_METADATA" -> filterByEntityId(event);
-            case "ENTITY_EQUIPMENT" -> filterByEntityId(event);
-            // UPDATE_LIGHT intentionally skipped – ChunkMaskListener handles per-section light masking on CHUNK_DATA
-            case "SPAWN_LIVING_ENTITY" -> filterSpawnLivingEntity(event);
-            case "SPAWN_ENTITY" -> filterSpawnEntity(event);
-            case "SPAWN_PLAYER" -> filterSpawnPlayer(event);
+            case "ENTITY_METADATA" -> filterByEntityId(event, player);
+            case "ENTITY_EQUIPMENT" -> filterByEntityId(event, player);
+            case "SPAWN_LIVING_ENTITY" -> filterSpawnLivingEntity(event, player);
+            case "SPAWN_ENTITY" -> filterSpawnEntity(event, player);
+            case "SPAWN_PLAYER" -> filterSpawnPlayer(event, player);
         }
     }
 
@@ -93,26 +93,26 @@ public class PacketFilterListener extends PacketListenerAbstract {
         }
     }
 
-    private void filterByEntityId(PacketSendEvent event) {
+    private void filterByEntityId(PacketSendEvent event, Player player) {
         int entityId = switch (event.getPacketType().getName()) {
             case "ENTITY_METADATA" -> new WrapperPlayServerEntityMetadata(event).getEntityId();
             case "ENTITY_EQUIPMENT" -> new WrapperPlayServerEntityEquipment(event).getEntityId();
             default -> -1;
         };
-        if (hiddenEntities.contains(entityId)) {
+        if (hidden(player).contains(entityId)) {
             event.setCancelled(true);
         }
     }
 
-    private void filterSpawnLivingEntity(PacketSendEvent event) {
+    private void filterSpawnLivingEntity(PacketSendEvent event, Player player) {
         WrapperPlayServerSpawnLivingEntity wrapper = new WrapperPlayServerSpawnLivingEntity(event);
         if (config.isHideEntities() && wrapper.getPosition().getY() < config.getHideBelowY()) {
-            hiddenEntities.add(wrapper.getEntityId());
+            hidden(player).add(wrapper.getEntityId());
             event.setCancelled(true);
         }
     }
 
-    private void filterSpawnEntity(PacketSendEvent event) {
+    private void filterSpawnEntity(PacketSendEvent event, Player player) {
         WrapperPlayServerSpawnEntity wrapper = new WrapperPlayServerSpawnEntity(event);
         boolean below = wrapper.getPosition().getY() < config.getHideBelowY();
         if (!below) return;
@@ -123,20 +123,24 @@ public class PacketFilterListener extends PacketListenerAbstract {
                 || type == EntityTypes.GLOW_ITEM_FRAME;
 
         if (itemOrFrame || config.isHideEntities()) {
-            hiddenEntities.add(wrapper.getEntityId());
+            hidden(player).add(wrapper.getEntityId());
             event.setCancelled(true);
         }
     }
 
-    private void filterSpawnPlayer(PacketSendEvent event) {
+    private void filterSpawnPlayer(PacketSendEvent event, Player player) {
         WrapperPlayServerSpawnPlayer wrapper = new WrapperPlayServerSpawnPlayer(event);
         if (config.isHidePlayers() && wrapper.getPosition().getY() < config.getHideBelowY()) {
-            hiddenEntities.add(wrapper.getEntityId());
+            hidden(player).add(wrapper.getEntityId());
             event.setCancelled(true);
         }
     }
 
     public void clearTracking() {
         hiddenEntities.clear();
+    }
+
+    public void clearTracking(UUID playerUuid) {
+        hiddenEntities.remove(playerUuid);
     }
 }

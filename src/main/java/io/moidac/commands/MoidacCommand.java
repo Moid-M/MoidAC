@@ -1,6 +1,8 @@
 package io.moidac.commands;
 
 import io.moidac.MoidACPlugin;
+import io.moidac.detection.CheckHacksCommand;
+import io.moidac.detection.CheckLangCommand;
 import io.moidac.utils.MessageUtil;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.Command;

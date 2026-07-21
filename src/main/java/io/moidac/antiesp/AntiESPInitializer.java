@@ -28,7 +28,7 @@ public class AntiESPInitializer {
 
         chunkMaskListener = new ChunkMaskListener(config);
         packetFilterListener = new PacketFilterListener(config);
-        proximityListener = new ProximityListener(config, plugin, chunkMaskListener);
+        proximityListener = new ProximityListener(config, chunkMaskListener, packetFilterListener);
 
         PacketEvents.getAPI().getEventManager().registerListener(chunkMaskListener);
         PacketEvents.getAPI().getEventManager().registerListener(packetFilterListener);

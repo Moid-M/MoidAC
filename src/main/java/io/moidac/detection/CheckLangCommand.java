@@ -1,4 +1,4 @@
-package io.moidac.commands;
+package io.moidac.detection;
 
 import io.moidac.MoidACPlugin;
 import io.moidac.utils.MessageUtil;

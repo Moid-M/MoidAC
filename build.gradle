@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'io.moidac'
-version = '1.0.1'
+version = '1.0.2'
 
 repositories {
     mavenCentral()
@@ -24,7 +24,7 @@ dependencies {
 
 shadowJar {
     archiveClassifier.set('')
-    archiveFileName.set("MoidAC-${version}.jar")
+    archiveFileName.set("MoidAC-v${version}.jar")
 }
 
 java {

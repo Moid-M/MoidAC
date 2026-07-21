@@ -7,7 +7,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.Plugin;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,14 +15,14 @@ import java.util.UUID;
 public class ProximityListener implements Listener {
 
     private final AntiESPConfig config;
-    private final Plugin plugin;
     private final ChunkMaskListener chunkMask;
+    private final PacketFilterListener packetFilter;
     private final Map<UUID, Boolean> wasBelowReveal = new HashMap<>();
 
-    public ProximityListener(AntiESPConfig config, Plugin plugin, ChunkMaskListener chunkMask) {
+    public ProximityListener(AntiESPConfig config, ChunkMaskListener chunkMask, PacketFilterListener packetFilter) {
         this.config = config;
-        this.plugin = plugin;
         this.chunkMask = chunkMask;
+        this.packetFilter = packetFilter;
     }
 
     @EventHandler
@@ -48,20 +47,12 @@ public class ProximityListener implements Listener {
 
         wasBelowReveal.put(player.getUniqueId(), nowBelow);
 
-        int restore = Math.max(player.getSendViewDistance(), 2);
+        int radius = 3;
 
-        player.getScheduler().execute(plugin, () -> {
-            player.setSendViewDistance(restore);
-            resendChunksInRadius(player, restore, nowBelow);
-        }, null, 0L);
+        refreshChunksAround(player, radius);
     }
 
-    @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        wasBelowReveal.remove(event.getPlayer().getUniqueId());
-    }
-
-    private void resendChunksInRadius(Player player, int radius, boolean real) {
+    private void refreshChunksAround(Player player, int radius) {
         World world = player.getWorld();
         int cx = player.getLocation().getChunk().getX();
         int cz = player.getLocation().getChunk().getZ();
@@ -70,15 +61,18 @@ public class ProximityListener implements Listener {
             for (int dz = -radius; dz <= radius; dz++) {
                 int chunkX = cx + dx;
                 int chunkZ = cz + dz;
-                if (world.isChunkLoaded(chunkX, chunkZ)) {
-                    if (real) {
-                        chunkMask.sendRealChunk(player, chunkX, chunkZ);
-                    } else {
-                        chunkMask.sendMaskedChunk(player, chunkX, chunkZ);
-                    }
-                }
+                world.getChunkAtAsync(chunkX, chunkZ).thenAccept(chunk -> {
+                    world.refreshChunk(chunkX, chunkZ);
+                });
             }
         }
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        UUID uuid = event.getPlayer().getUniqueId();
+        wasBelowReveal.remove(uuid);
+        packetFilter.clearTracking(uuid);
     }
 
     public void clear() {

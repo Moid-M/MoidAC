@@ -1,4 +1,4 @@
-package io.moidac;
+package io.moidac.detection;
 
 public class HackDefinition {
 

@@ -1,4 +1,4 @@
-package io.moidac;
+package io.moidac.detection;
 
 import io.moidac.utils.WrappedTask;
 import org.bukkit.Location;

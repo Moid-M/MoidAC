@@ -38,7 +38,7 @@ permissions:
     default: op
   moidac.antiesp.bypass:
     description: Bypass anti-ESP effects.
-    default: op
+    default: false
   moidac.antiesp.reload:
     description: Reload anti-ESP configuration.
     default: op

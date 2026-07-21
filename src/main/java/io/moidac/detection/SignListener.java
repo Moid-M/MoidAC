@@ -1,4 +1,4 @@
-package io.moidac.listeners;
+package io.moidac.detection;
 
 import io.moidac.MoidACPlugin;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;

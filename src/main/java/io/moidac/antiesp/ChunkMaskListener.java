@@ -12,7 +12,6 @@ import com.github.retrooper.packetevents.protocol.world.chunk.impl.v_1_18.Chunk_
 import com.github.retrooper.packetevents.protocol.world.chunk.palette.DataPalette;
 import com.github.retrooper.packetevents.protocol.world.chunk.palette.GlobalPalette;
 import com.github.retrooper.packetevents.protocol.world.chunk.palette.PaletteType;
-import com.github.retrooper.packetevents.protocol.world.chunk.palette.SingletonPalette;
 import com.github.retrooper.packetevents.protocol.world.chunk.storage.BitStorage;
 import com.github.retrooper.packetevents.protocol.world.states.WrappedBlockState;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerChunkData;
@@ -21,15 +20,14 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.BitSet;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class ChunkMaskListener extends PacketListenerAbstract {
 
     private final AntiESPConfig config;
-    private final Map<Long, ChunkCacheEntry> chunkCache = new HashMap<>();
-    private static final Map<String, Integer> stateIdCache = new HashMap<>();
+    private static final Map<String, Integer> stateIdCache = new ConcurrentHashMap<>();
 
     public ChunkMaskListener(AntiESPConfig config) {
         this.config = config;
@@ -48,15 +46,6 @@ public class ChunkMaskListener extends PacketListenerAbstract {
         Column column = wrapper.getColumn();
         if (column == null) return;
 
-        long key = chunkKey(column.getX(), column.getZ());
-
-        if (!chunkCache.containsKey(key)) {
-            chunkCache.put(key, new ChunkCacheEntry(
-                    copyColumn(column),
-                    copyLightData(wrapper.getLightData())
-            ));
-        }
-
         double playerY = player.getLocation().getY();
         if (playerY < config.getRevealAtY()) return;
 
@@ -64,26 +53,15 @@ public class ChunkMaskListener extends PacketListenerAbstract {
     }
 
     public void sendRealChunk(Player player, int chunkX, int chunkZ) {
-        ChunkCacheEntry entry = chunkCache.get(chunkKey(chunkX, chunkZ));
-        if (entry == null) return;
-
-        WrapperPlayServerChunkData packet = new WrapperPlayServerChunkData(
-                copyColumn(entry.column),
-                copyLightData(entry.lightData)
-        );
-        PacketEvents.getAPI().getPlayerManager().sendPacket(player, packet);
+        World world = player.getWorld();
+        if (!world.isChunkLoaded(chunkX, chunkZ)) return;
+        world.refreshChunk(chunkX, chunkZ);
     }
 
     public void sendMaskedChunk(Player player, int chunkX, int chunkZ) {
-        ChunkCacheEntry entry = chunkCache.get(chunkKey(chunkX, chunkZ));
-        if (entry == null) return;
-
-        Column maskedCol = copyColumn(entry.column);
-        WrapperPlayServerChunkData packet = new WrapperPlayServerChunkData(
-                maskedCol, copyLightData(entry.lightData)
-        );
-        applyMask(packet, maskedCol, player.getWorld());
-        PacketEvents.getAPI().getPlayerManager().sendPacket(player, packet);
+        World world = player.getWorld();
+        if (!world.isChunkLoaded(chunkX, chunkZ)) return;
+        world.refreshChunk(chunkX, chunkZ);
     }
 
     private static int getStateId(String blockName) {
@@ -100,16 +78,28 @@ public class ChunkMaskListener extends PacketListenerAbstract {
 
         if (config.isUniformMask()) {
             int blockId = getStateId(config.getUniformBlock());
+
             for (int i = 0; i < chunks.length; i++) {
                 int sectionBaseY = (minSectionY + i) * 16;
                 if (sectionBaseY + 16 <= config.getHideBelowY()) {
                     Chunk_v1_18 orig = (Chunk_v1_18) chunks[i];
-                    chunks[i] = new Chunk_v1_18(0,
-                            new DataPalette(new SingletonPalette(blockId), null, PaletteType.CHUNK),
-                            orig.getBiomeData());
+                    DataPalette palette = new DataPalette(
+                            GlobalPalette.INSTANCE,
+                            new BitStorage(GlobalPalette.BITS_PER_ENTRY, 4096),
+                            PaletteType.CHUNK
+                    );
+                    for (int x = 0; x < 16; x++) {
+                        for (int y = 0; y < 16; y++) {
+                            for (int z = 0; z < 16; z++) {
+                                palette.set(x, y, z, blockId);
+                            }
+                        }
+                    }
+                    chunks[i] = new Chunk_v1_18(4096, palette, orig.getBiomeData());
                     modified = true;
                 }
             }
+
         } else if (config.isSelectiveMask()) {
             Map<Integer, Integer> replacements = config.getSelectiveReplacementIds();
             if (replacements != null && !replacements.isEmpty()) {
@@ -228,36 +218,7 @@ public class ChunkMaskListener extends PacketListenerAbstract {
         return count;
     }
 
-    private static Column copyColumn(Column col) {
-        BaseChunk[] chunkCopies = new BaseChunk[col.getChunks().length];
-        for (int i = 0; i < col.getChunks().length; i++) {
-            chunkCopies[i] = col.getChunks()[i];
-        }
-        TileEntity[] tileCopies = col.getTileEntities();
-        if (col.hasHeightMaps() && col.getHeightMaps() != null) {
-            return new Column(
-                    col.getX(), col.getZ(), col.isFullChunk(),
-                    chunkCopies, tileCopies, col.getHeightMaps()
-            );
-        }
-        return new Column(
-                col.getX(), col.getZ(), col.isFullChunk(),
-                chunkCopies, tileCopies
-        );
-    }
-
-    private static LightData copyLightData(LightData light) {
-        if (light == null) return null;
-        return (LightData) light.clone();
-    }
-
-    private static long chunkKey(int x, int z) {
-        return ((long) x << 32) | (z & 0xFFFFFFFFL);
-    }
-
     public void clearCache() {
-        chunkCache.clear();
+        stateIdCache.clear();
     }
-
-    private record ChunkCacheEntry(Column column, LightData lightData) {}
 }

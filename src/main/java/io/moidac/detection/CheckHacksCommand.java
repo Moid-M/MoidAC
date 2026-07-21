@@ -1,7 +1,6 @@
-package io.moidac.commands;
+package io.moidac.detection;
 
 import io.moidac.MoidACPlugin;
-import io.moidac.HackDefinition;
 import io.moidac.utils.FoliaScheduler;
 import io.moidac.utils.MessageUtil;
 import net.kyori.adventure.text.minimessage.MiniMessage;

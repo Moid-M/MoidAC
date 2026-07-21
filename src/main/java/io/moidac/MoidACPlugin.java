@@ -2,6 +2,10 @@ package io.moidac;
 
 import io.moidac.antiesp.AntiESPManager;
 import io.moidac.commands.*;
+import io.moidac.detection.CheckManager;
+import io.moidac.detection.ClientDataManager;
+import io.moidac.detection.LangCheckManager;
+import io.moidac.detection.SignListener;
 import io.moidac.listeners.*;
 import io.moidac.managers.*;
 import org.bukkit.plugin.java.JavaPlugin;

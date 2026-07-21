@@ -1,12 +1,12 @@
-# /=====================================================\
-# |  ___        _   _____ _____ ____  ____    ___       |
-# | / _ \      / \ |_   _| ____|  _ \/ ___|  / _ \      |
-# || | | |_   / _ \  | | |  _| | |_) \___ \ | | | |     |
-# || |_| | |_/ ___ \ | | | |___|  __/ ___) || |_| |     |
-# | \___/ \_/_/   \_\|_| |_____|_|   |____/  \___/      |
-# |                                                       |
-# |  Anti-ESP Configuration                               |
-# \=====================================================/
+# /======================================================\
+# |   __  ___      _     _____   ______                   |
+# |  /  |/  /___  (_)___/ /   | / ____/                   |
+# | / /|_/ / __ \/ / __  / /| |/ /                        |
+# |/ /  / / /_/ / / /_/ / ___ / /___                      |
+# |/_/  /_/\____/_/\__,_/_/  |_\____/                     |
+# |                                                        |
+# |  Anti-ESP Configuration                                |
+# \======================================================/
 #
 # Anti-ESP prevents players from seeing underground blocks,
 # entities, and tile entities through walls/ESP hacks.
@@ -17,7 +17,7 @@
 # ── Master Toggle ──────────────────────────────────────────────────
 # Master toggle for the entire anti-ESP system.
 # Set to true to enable, false to disable completely.
-enabled: false
+enabled: true
 
 
 # ── Mask Thresholds ────────────────────────────────────────────────
@@ -27,44 +27,44 @@ enabled: false
 #   ENTIRE chunk section whose top is AT OR BELOW 'hide-below-y' gets
 #   replaced with the mask block. This means:
 #
-#     Example: hide-below-y: 32
-#       Section  y=32 to 47 → TOP IS y=47+? Wait no, 32+16=48, 48 > 32 → NOT masked
-#       Section  y=16 to 31 → TOP IS 32, 32 <= 32 → MASKED
-#       Section  y= 0 to 15 → TOP IS 16, 16 <= 32 → MASKED
-#       Section  y=-16 to -1 → TOP IS 0,   0 <= 32 → MASKED
+#     Example: hide-below-y: 25
+#       Section  y=16 to 31 → TOP IS 32, 32 <= 25? NO → NOT masked
+#       Section  y= 0 to 15 → TOP IS 16, 16 <= 25? YES → MASKED
+#       Section  y=-16 to -1 → TOP IS 0,   0 <= 25? YES → MASKED
 #       ...etc
 #
-#   So sections starting at y=16 and below get masked. The section
-#   STARTING at y=32 (spanning y=32 to y=47) does NOT get masked.
+#   So sections starting at y=0 and below get masked. The section
+#   STARTING at y=16 (spanning y=16 to y=31) does NOT get masked.
 #
 #   In short: hide-below-y masks everything STRICTLY below that y
-#   level. For 1.21 overworld (y=-64 to y=320), set this to ~48-64
-#   to hide most underground caves and ores from surface players.
+#   level. For 1.21 overworld (y=-64 to y=320), set to ~25-48
+#   to hide deep ores from surface players.
 
 # Blocks BELOW this Y level are hidden (replaced with mask block)
 # when the player is above 'reveal-at-y'.
 # Higher values = more hidden content.
-# Default: 64 (hides most underground caves and ores)
-hide-below-y: 64
+# Default: 25
+hide-below-y: 25
 
 # When a player's Y drops BELOW this value, anti-ESP stops and they
 # see real chunks/entities/particles. Chunks are instantly restored
 # (no progressive reveal).
 #
-# This should generally be lower than hide-below-y so that players
-# who dig underground see real blocks when they're deep enough.
-# Default: 20 (miners below y=20 see real chunks)
-reveal-at-y: 20
+# This should generally be above hide-below-y so players digging
+# underground see real blocks as soon as they pass the threshold.
+# Players BELOW this Y see real chunks; players ABOVE see masked chunks.
+# Set above hide-below-y so legit miners see real blocks as soon as
+# they descend into the underground. Default: 40
+reveal-at-y: 40
 
-# PRACTICAL EXAMPLE:
-#   hide-below-y: 48, reveal-at-y: 16
-#     → Surface player at y=64 sees deepslate/stone below y=48
-#     → Miner who descends below y=16 sees everything real
-#     → The band between y=16 and y=48 is the "reveal zone"
+# PRACTICAL EXAMPLE (defaults):
+#   hide-below-y: 25, reveal-at-y: 40
+#     → Surface player at y=64 sees real blocks above y=25, void below
+#     → Miner at y=30 (below 40) sees real chunks — can mine legitimately
+#     → The 15-block band (Y=25 to Y=40) is the "reveal zone"
 #
-# WARNING: If hide-below-y is LESS than reveal-at-y, the overlap
-# means players below reveal-at-y will still have some sections
-# masked. Keep hide-below-y > reveal-at-y for clean behavior.
+# WARNING: If reveal-at-y is less than hide-below-y, players below
+# reveal-at-y may still see masked chunks. Keep reveal-at-y > hide-below-y.
 
 
 # ── Mask Modes ─────────────────────────────────────────────────────
@@ -90,13 +90,24 @@ selective-mask: false
 # ── Uniform Mode Settings ──────────────────────────────────────────
 # (Only applies when uniform-mask: true)
 
-# The fake block shown where underground content was.
-# Use any valid Minecraft block ID (e.g., "minecraft:deepslate",
-# "minecraft:stone", "minecraft:air").
+# The block shown where underground content was.
+# "minecraft:air" — invisible void (recommended, looks like world just ends)
+# "minecraft:deepslate" — solid block, natural-looking
+uniform-block: "minecraft:stone"
+
+
+# ── Bottom Layer Mask (Uniform Mode) ────────────────────────────────
+
+# Masks the last visible chunk section (the one containing hide-below-y)
+# with the uniform block. Seals the bottom of the visible world instead
+# of a raw cut-off.
 #
-# "minecraft:deepslate" — looks natural, players can't tell it's fake
-# "minecraft:air"       — invisible, but leaves void-like gaps
-uniform-block: "minecraft:deepslate"
+# ⚠ NOTE: Some blocks like minecraft:deepslate may not render correctly
+#   with PacketEvents 2.13.0 on Paper 1.21.x. Use minecraft:stone for a
+#   natural look (known working), or minecraft:air for seamless void.
+#
+# Default: false
+mask-bottom-layer: false
 
 
 # ── Selective Mode Settings ────────────────────────────────────────

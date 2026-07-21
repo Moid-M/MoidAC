@@ -1,6 +1,4 @@
-package io.moidac.managers;
-
-import io.moidac.ClientType;
+package io.moidac.detection;
 
 import java.util.Map;
 import java.util.Set;

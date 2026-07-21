@@ -25,6 +25,7 @@ public class AntiESPConfig {
     private String uniformBlock;
     private Map<String, String> selectiveReplacements;
     private Map<Integer, Integer> selectiveReplacementIds;
+    private boolean maskBottomLayer;
     private boolean hideEntities;
     private boolean hidePlayers;
     private boolean maskLightData;
@@ -48,11 +49,20 @@ public class AntiESPConfig {
         config = YamlConfiguration.loadConfiguration(configFile);
 
         enabled = config.getBoolean("enabled", false);
-        hideBelowY = config.getInt("hide-below-y", 64);
-        revealAtY = config.getInt("reveal-at-y", 20);
+        hideBelowY = config.getInt("hide-below-y", 25);
+        revealAtY = config.getInt("reveal-at-y", 40);
         uniformMask = config.getBoolean("uniform-mask", true);
         selectiveMask = config.getBoolean("selective-mask", false);
-        uniformBlock = config.getString("uniform-block", "minecraft:deepslate");
+        uniformBlock = config.getString("uniform-block", "minecraft:stone");
+
+        if (uniformMask) {
+            try {
+                WrappedBlockState.getByString(uniformBlock);
+            } catch (Exception e) {
+                System.out.println("[MoidAC] WARNING: Invalid uniform-block \"" + uniformBlock + "\". Uniform mask disabled.");
+                uniformMask = false;
+            }
+        }
 
         selectiveReplacements = new HashMap<>();
         var replSection = config.getConfigurationSection("selective-replacements");
@@ -75,6 +85,8 @@ public class AntiESPConfig {
             selectiveReplacements.put("minecraft:ancient_debris", "minecraft:netherrack");
         }
 
+
+        maskBottomLayer = config.getBoolean("mask-bottom-layer", false);
         hideEntities = config.getBoolean("hide-entities", true);
         hidePlayers = config.getBoolean("hide-players", true);
         maskLightData = config.getBoolean("mask-light-data", true);
@@ -125,6 +137,7 @@ public class AntiESPConfig {
     public String getUniformBlock() { return uniformBlock; }
     public Map<String, String> getSelectiveReplacements() { return selectiveReplacements; }
     public Map<Integer, Integer> getSelectiveReplacementIds() { return selectiveReplacementIds; }
+    public boolean isMaskBottomLayer() { return maskBottomLayer; }
     public boolean isHideEntities() { return hideEntities; }
     public boolean isHidePlayers() { return hidePlayers; }
     public boolean isMaskLightData() { return maskLightData; }
