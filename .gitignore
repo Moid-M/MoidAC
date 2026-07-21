@@ -24,6 +24,7 @@ Desktop.ini
 !gradle/wrapper/gradle-wrapper.jar
 
 ### Server (local testing only) ###
+run.sh
 test_server/logs/
 test_server/crash-reports/
 test_server/world/
