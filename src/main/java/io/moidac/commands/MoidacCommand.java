@@ -42,7 +42,7 @@ public class MoidacCommand implements CommandExecutor, TabCompleter {
         if (args.length < 1) {
             sender.sendMessage(MiniMessage.miniMessage().deserialize(
                     plugin.getConfigManager().getPrefix()
-                            + "<red>Usage: /moidac <moddetect|antiesp|checklang|alerts|reload> [args...]"));
+                            + "<red>Usage: /moidac <moddetect|antiesp|checklang|alerts|reload|version> [args...]"));
             return true;
         }
 
@@ -56,11 +56,18 @@ public class MoidacCommand implements CommandExecutor, TabCompleter {
             case "checklang" -> langCheck.onCommand(sender, command, label, subArgs);
             case "alerts" -> alerts.onCommand(sender, command, label, subArgs);
             case "reload" -> reloader.onCommand(sender, command, label, subArgs);
+            case "version" -> {
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(
+                        plugin.getConfigManager().getPrefix()
+                                + "<aqua>MoidAC <white>v" + plugin.getDescription().getVersion()
+                                + " <dark_gray>- <gray>by MoidAC Team"));
+                yield true;
+            }
             default -> {
                 sender.sendMessage(MiniMessage.miniMessage().deserialize(
                         plugin.getConfigManager().getPrefix()
                                 + "<red>Unknown subcommand: <white>" + sub
-                                + "<red>. Use: moddetect, antiesp, checklang, alerts, reload"));
+                                + "<red>. Use: moddetect, antiesp, checklang, alerts, reload, version"));
                 yield true;
             }
         };
@@ -89,7 +96,7 @@ public class MoidacCommand implements CommandExecutor, TabCompleter {
         if (!sender.hasPermission("moidac.use")) return List.of();
 
         if (args.length == 1) {
-            String[] subs = {"moddetect", "antiesp", "checklang", "alerts", "reload"};
+            String[] subs = {"moddetect", "antiesp", "checklang", "alerts", "reload", "version"};
             return List.of(subs).stream()
                     .filter(s -> s.startsWith(args[0].toLowerCase()))
                     .collect(Collectors.toList());

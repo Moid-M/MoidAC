@@ -1,5 +1,5 @@
 name: MoidAC
-version: 1.0.1
+version: ${version}
 main: io.moidac.MoidACPlugin
 api-version: '26.1.2'
 folia-supported: true
@@ -16,7 +16,7 @@ softdepend:
 commands:
   moidac:
     description: MoidAC management commands.
-    usage: /moidac <moddetect|antiesp|checklang|alerts|reload> [args...]
+    usage: /moidac <moddetect|antiesp|checklang|alerts|reload|version> [args...]
     permission: moidac.use
     aliases: [checkhacks, moidaccheck, chreload, moidacreload, chalerts, checkalerts, alerts, moidalerts, checklang, moidaclang]
 

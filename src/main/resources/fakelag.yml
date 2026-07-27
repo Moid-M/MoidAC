@@ -1,0 +1,57 @@
+enabled: true
+
+# ── Detection modes ──────────────────────────────────────────────
+# Three parallel detection modes, each independently tuneable.
+# A VL increase is counted once per packet regardless of how many
+# modes trigger simultaneously.
+#
+#   all       – tracks timing gaps between EVERY packet the client
+#               sends.  Catches "full" FakeLag where every outgoing
+#               packet (movement + actions) is queued and flushed
+#               together.
+#
+#   action    – tracks timing gaps between non-movement packets
+#               only (attacks, block place/interact, inventory,
+#               chat, …).  Catches non-full FakeLag where movement
+#               leaks through but actions are queued.
+#
+#   movement  – tracks timing gaps between movement packets only.
+#               Catches selective blink where movement is delayed
+#               while actions / keepalives reach the server
+#               normally.
+#
+modes:
+  all:
+    enabled: true
+    # Gap longer than this (ms) puts the stream into "suspicion" mode.
+    gap-threshold-ms: 250
+    # Packets arriving within this many ms of each other count as a burst.
+    burst-threshold-ms: 50
+    # Consecutive burst packets needed (after the gap) before flagging.
+    burst-flag-count: 3
+
+  action:
+    enabled: true
+    gap-threshold-ms: 250
+    burst-threshold-ms: 50
+    burst-flag-count: 3
+
+  movement:
+    enabled: true
+    gap-threshold-ms: 250
+    burst-threshold-ms: 50
+    burst-flag-count: 3
+
+# ── Violation level ──────────────────────────────────────────────
+vl-increase: 1.0          # VL added per flag event
+max-vl: 15.0              # VL threshold for punishment command
+vl-decay-amount: 1.0      # VL removed every vl-decay-interval-s
+vl-decay-interval-s: 30
+
+# ── Safety / anti-false-positive ─────────────────────────────────
+disable-below-tps: 18.0   # Skip checks when TPS dips below this
+join-grace-seconds: 10    # Ignore new players for N seconds after join
+
+# ── Punishment ──────────────────────────────────────────────────
+punishment-command: "kick %player% FakeLag detected"
+broadcast-alerts: true

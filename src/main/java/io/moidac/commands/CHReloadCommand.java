@@ -24,6 +24,7 @@ public class CHReloadCommand implements CommandExecutor {
         plugin.getConfigManager().reload();
         plugin.getMessageManager().load();
         plugin.getAntiESPManager().reload();
+        plugin.reloadFakeLag();
         sender.sendMessage(plugin.getMessageManager().get("reload-done"));
         return true;
     }

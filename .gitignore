@@ -25,20 +25,9 @@ Desktop.ini
 
 ### Server (local testing only) ###
 run.sh
-test_server/logs/
-test_server/crash-reports/
-test_server/world/
-test_server/world_nether/
-test_server/world_the_end/
-test_server/*.json
-test_server/*.yml
-test_server/*.properties
-test_server/cache/
-test_server/libraries/
-test_server/versions/
-test_server/config/
-test_server/server-output.log
+test_server/
 
 ### Env ###
 .env
 *.local
+server.log
