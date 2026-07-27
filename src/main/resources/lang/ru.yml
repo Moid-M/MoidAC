@@ -17,3 +17,4 @@ lang-check-unknown: "{prefix}<white>Язык игрока <yellow>{player}<white
 lang-check-protected: "{prefix}<white>Язык игрока <yellow>{player}<white>: <yellow>ЗАЩИЩЕН"
 lang-check-timeout: "{prefix}<yellow>{player} <white>не ответил — проверка языка не удалась."
 lang-join-check: "{prefix}<gray>Автоматическая проверка языка игрока <yellow>{player}<gray>..."
+fakelag-alert: "{prefix}<white>{player} <red>обнаружен FakeLag <gray>(VL: {vl})"

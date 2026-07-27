@@ -1,4 +1,4 @@
-enabled: true
+enabled: false
 
 # ── Detection modes ──────────────────────────────────────────────
 # Three parallel detection modes, each independently tuneable.

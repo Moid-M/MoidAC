@@ -17,3 +17,4 @@ lang-check-unknown: "{prefix}<white>Langue de <yellow>{player}<white> : <red>Inc
 lang-check-protected: "{prefix}<white>Langue de <yellow>{player}<white> : <yellow>PROTÉGÉ"
 lang-check-timeout: "{prefix}<yellow>{player} <white>n'a pas répondu - échec de la vérification de la langue."
 lang-join-check: "{prefix}<gray>Vérification automatique de la langue de <yellow>{player}<gray>..."
+fakelag-alert: "{prefix}<white>{player} <red>a échoué FakeLag <gray>(VL: {vl})"

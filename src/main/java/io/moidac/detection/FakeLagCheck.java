@@ -6,7 +6,6 @@ import io.moidac.MoidACPlugin;
 import io.moidac.utils.FoliaScheduler;
 import io.moidac.utils.MessageUtil;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -130,11 +129,9 @@ public class FakeLagCheck extends PacketListenerAbstract {
             s.vl += cfg.getVlIncrease();
 
             if (cfg.isBroadcastAlerts()) {
-                String alert = plugin.getConfigManager().getPrefix()
-                        + "<white>" + player.getName()
-                        + " <red>failed FakeLag <gray>(VL: "
-                        + String.format("%.1f", s.vl) + ")";
-                Component msg = MiniMessage.miniMessage().deserialize(alert);
+                Component msg = MessageUtil.parse(plugin, "fakelag-alert", Map.of(
+                        "player", player.getName(),
+                        "vl", String.format("%.1f", s.vl)));
                 MessageUtil.broadcastAlerts(plugin, msg);
             }
 

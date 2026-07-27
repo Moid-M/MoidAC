@@ -17,3 +17,4 @@ lang-check-unknown: "{prefix}<white>Lingua di <yellow>{player}<white>: <red>Scon
 lang-check-protected: "{prefix}<white>Lingua di <yellow>{player}<white>: <yellow>PROTETTO"
 lang-check-timeout: "{prefix}<yellow>{player} <white>non ha risposto - controllo lingua fallito."
 lang-join-check: "{prefix}<gray>Controllo lingua automatico di <yellow>{player}<gray>..."
+fakelag-alert: "{prefix}<white>{player} <red>ha fallito FakeLag <gray>(VL: {vl})"
